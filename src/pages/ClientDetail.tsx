@@ -8,6 +8,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { DbClient } from '@/types/database';
 import { ArrowLeft, Loader2, FileDown, Trash2, LayoutList, Inbox, FileText } from 'lucide-react';
 import { ClientHeader } from '@/components/operator/ClientHeader';
+import { ClientIdentityCard } from '@/components/operator/ClientIdentityCard';
 import { EvidenceTimeline } from '@/components/operator/EvidenceTimeline/index';
 import { EvidenceTimelineSkeleton } from '@/components/operator/EvidenceTimeline/EvidenceTimelineSkeleton';
 import { NotesSection } from '@/components/operator/NotesSection';
@@ -171,6 +172,7 @@ export default function ClientDetail() {
         </div>
 
         <ClientHeader client={client} balanceBadge={<BalanceBadge clientId={clientId!} />} />
+        <ClientIdentityCard client={client} />
 
         <div className="grid lg:grid-cols-3 gap-6 items-start">
           <div className="lg:col-span-2">

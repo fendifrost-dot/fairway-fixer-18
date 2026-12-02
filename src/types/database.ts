@@ -39,6 +39,10 @@ export interface DbClient {
   notes: string | null;
   created_at: string;
   updated_at: string;
+  ssn_full?: string | null;
+  dl_number?: string | null;
+  dl_state?: string | null;
+  dl_expiration?: string | null;
 }
 
 export interface DbMatter {

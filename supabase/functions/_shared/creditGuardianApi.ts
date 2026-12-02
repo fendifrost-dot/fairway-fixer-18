@@ -235,7 +235,7 @@ export async function handleCreditGuardianRequest(req: Request): Promise<Respons
     if (!clientId) return json({ error: "client_id required" }, 400);
 
     const [client, matters, events, tasks] = await Promise.all([
-      supabase.from("clients").select("*").eq("id", clientId).single(),
+      supabase.from("clients").select("id, legal_name, preferred_name, email, phone, status, owner_id, notes, created_at, updated_at, date_of_birth, address_line1, address_line2, city, state, zip_code, equifax_score, experian_score, transunion_score, scores_updated_at, dispute_count, active_disputes, last_report_date, intake_date, current_address, alternate_addresses, intake_auto_extracted_at, credit_scores, ftc_identity_theft_report_number, legal_full_name, campaign_label, intake_channel, payment_standing").eq("id", clientId).single(),
       supabase.from("matters").select("*").eq("client_id", clientId),
       supabase
         .from("timeline_events")
@@ -292,7 +292,7 @@ export async function handleCreditGuardianRequest(req: Request): Promise<Respons
     ) {
       return json({ error: `payment_standing must be one of ${PAYMENT_STANDINGS.join(", ")}` }, 400);
     }
-    const { data, error } = await supabase.from("clients").update(safe).eq("id", clientId).select().single();
+    const { data, error } = await supabase.from("clients").update(safe).eq("id", clientId).select("id, legal_name, preferred_name, email, phone, status, owner_id, notes, created_at, updated_at, date_of_birth, address_line1, address_line2, city, state, zip_code, equifax_score, experian_score, transunion_score, scores_updated_at, dispute_count, active_disputes, last_report_date, intake_date, current_address, alternate_addresses, intake_auto_extracted_at, credit_scores, ftc_identity_theft_report_number, legal_full_name, campaign_label, intake_channel, payment_standing").single();
     return json({ data, error });
   }
 

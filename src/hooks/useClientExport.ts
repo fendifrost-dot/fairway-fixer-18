@@ -17,12 +17,20 @@ export async function exportClientSnapshot(clientId: string): Promise<boolean> {
 
   if (clientRes.error) throw clientRes.error;
 
+  const {
+    ssn_full: _ssnFull,
+    dl_number: _dlNumber,
+    dl_state: _dlState,
+    dl_expiration: _dlExpiration,
+    ...exportedClient
+  } = clientRes.data;
+
   const snapshot = {
     _export_version: 1,
     _exported_at: new Date().toISOString(),
     _warning:
       'This export is a point-in-time snapshot. It does not include storage objects or file blobs.',
-    client: clientRes.data,
+    client: exportedClient,
     matters: mattersRes.data || [],
     timeline_events: eventsRes.data || [],
     operator_tasks: tasksRes.data || [],

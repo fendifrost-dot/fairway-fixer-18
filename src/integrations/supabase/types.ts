@@ -410,6 +410,9 @@ export type Database = {
           current_address: string | null
           date_of_birth: string | null
           dispute_count: number | null
+          dl_expiration: string | null
+          dl_number: string | null
+          dl_state: string | null
           email: string | null
           equifax_score: number | null
           experian_score: number | null
@@ -427,6 +430,7 @@ export type Database = {
           phone: string | null
           preferred_name: string | null
           scores_updated_at: string | null
+          ssn_full: string | null
           ssn_last4: string | null
           state: string | null
           status: Database["public"]["Enums"]["client_status"]
@@ -447,6 +451,9 @@ export type Database = {
           current_address?: string | null
           date_of_birth?: string | null
           dispute_count?: number | null
+          dl_expiration?: string | null
+          dl_number?: string | null
+          dl_state?: string | null
           email?: string | null
           equifax_score?: number | null
           experian_score?: number | null
@@ -464,6 +471,7 @@ export type Database = {
           phone?: string | null
           preferred_name?: string | null
           scores_updated_at?: string | null
+          ssn_full?: string | null
           ssn_last4?: string | null
           state?: string | null
           status?: Database["public"]["Enums"]["client_status"]
@@ -483,6 +491,9 @@ export type Database = {
           current_address?: string | null
           date_of_birth?: string | null
           dispute_count?: number | null
+          dl_expiration?: string | null
+          dl_number?: string | null
+          dl_state?: string | null
           email?: string | null
           equifax_score?: number | null
           experian_score?: number | null
@@ -500,6 +511,7 @@ export type Database = {
           phone?: string | null
           preferred_name?: string | null
           scores_updated_at?: string | null
+          ssn_full?: string | null
           ssn_last4?: string | null
           state?: string | null
           status?: Database["public"]["Enums"]["client_status"]
